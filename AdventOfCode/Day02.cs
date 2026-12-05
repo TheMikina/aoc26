@@ -21,28 +21,28 @@ public class Day02 : BaseDay
         long sumDistance = 0;
         foreach(char nextWP in _input)
         {
-            var dist = ToValue(nextWP) - currentWP;
-            if(dist <= 0)
-            {
-                dist = 6 + dist;
-            }
+            var dist = GetDistance(nextWP, currentWP);
             sumDistance += dist;
             currentWP = ToValue(nextWP);
         }
         return sumDistance;
     }
 
-    private int ToValue(char waypoint) => waypoint switch
+    private int ToValue(char waypoint)
     {
-        'r' => 1,
-        'o' => 2,
-        'y' => 3,
-        'g' => 4,
-        'b' => 5,
-        'v' => 6,
-        _ => throw new ArgumentOutOfRangeException($"Waypoint {waypoint} does not exist!")
+        return "roygbv".IndexOf(waypoint) + 1;
     
-    };
+    }
+
+    private int GetDistance(char nextWP, int currWP)
+    {
+        var dist = ToValue(nextWP) - currWP;
+        if(dist <= 0)
+        {
+            dist = 6 + dist;
+        }
+        return dist;
+    }
 
     private int Solve_2_Mult()
     {
